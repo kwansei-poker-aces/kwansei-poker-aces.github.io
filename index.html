@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="関西学院大学のポーカーサークル「関学ポーカーサークル エーシーズ」の紹介ページ。初心者大歓迎。オンライン対戦とDiscordで、頭脳戦・心理戦としてのポーカーを学びながら遊んでいます。" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2310b981%22/><text x=%2250%22 y=%2272%22 font-size=%2265%22 font-weight=%22900%22 text-anchor=%22middle%22 fill=%22%2306281c%22 font-family=%22sans-serif%22>A</text></svg>" />
+    <title>関学ポーカーサークル エーシーズ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #181a1f;
+        --bg-2: #1f222a;
+        --card: #f8f9fa;
+        --ink: #181a1f;
+        --ink-soft: #4b5563;
+        --paper: #f8f9fa;
+        --paper-soft: #c3c9d4;
+        --line: #2e333f;
+        --emerald: #10b981;
+        --emerald-deep: #0a7d5a;
+        --gold: #f59e0b;
+        --red: #dc2626;
+        --radius: 16px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--paper);
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+        line-height: 1.75;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif; line-height: 1.3; margin: 0; }
+      p { margin: 0; }
+      a { color: inherit; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- nav ---------- */
+      .nav {
+        position: sticky; top: 0; z-index: 20;
+        background: rgba(24, 26, 31, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        min-height: 56px;
+      }
+      .nav-brand { display: flex; align-items: center; gap: 10px; font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 900; font-size: 15px; letter-spacing: 0.02em; }
+      .nav-mark {
+        width: 30px; height: 30px; border-radius: 8px; flex: none;
+        background: var(--emerald); color: #06281c;
+        display: grid; place-items: center; font-size: 17px; font-weight: 900;
+      }
+      .nav-links { display: flex; align-items: center; gap: 4px; }
+      .nav-links a {
+        text-decoration: none; font-size: 13.5px; font-weight: 500; color: var(--paper-soft);
+        padding: 8px 10px; border-radius: 8px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .nav-links a:hover { color: var(--paper); background: var(--bg-2); }
+      .nav-links a.nav-cta { background: var(--gold); color: #2a1a00; font-weight: 700; padding: 8px 16px; }
+      .nav-links a.nav-cta:hover { background: #fbbf24; color: #2a1a00; }
+      @media (max-width: 640px) { .nav-links a:not(.nav-cta) { display: none; } }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 64px 0 72px; border-bottom: 1px solid var(--line); overflow: hidden; }
+      .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+      .hero-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid var(--emerald); color: #6ee7b7;
+        font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 999px;
+      }
+      .hero-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
+      .hero h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 900; margin: 20px 0 6px; letter-spacing: 0.01em; }
+      .hero h1 .gold { color: var(--gold); }
+      .hero-sub { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: 0.14em; color: var(--paper-soft); text-transform: uppercase; }
+      .hero-lead { margin-top: 22px; font-size: 16.5px; color: var(--paper-soft); max-width: 34em; }
+      .hero-lead strong { color: var(--paper); }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 48px;
+        padding: 12px 24px; border-radius: 12px; font-weight: 700; font-size: 15px;
+        text-decoration: none; border: 1px solid transparent; cursor: pointer;
+        font-family: inherit; transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn-gold { background: var(--gold); color: #2a1a00; }
+      .btn-gold:hover { background: #fbbf24; }
+      .btn-ghost { border-color: var(--line); color: var(--paper); background: transparent; }
+      .btn-ghost:hover { border-color: var(--emerald); color: #6ee7b7; }
+
+      /* ace cards visual */
+      .hero-visual { position: relative; min-height: 340px; display: grid; place-items: center; }
+      .felt {
+        position: absolute; width: min(420px, 92%); aspect-ratio: 1.55;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, #0d6e4f 0%, #0a5c42 62%, #084a35 100%);
+        border: 10px solid #262a33;
+        box-shadow: inset 0 0 0 2px rgba(248,249,250,0.14), 0 24px 48px rgba(0,0,0,0.45);
+      }
+      .felt::after {
+        content: "ACES"; position: absolute; inset: 0; display: grid; place-items: center;
+        font-family: "IBM Plex Mono", monospace; letter-spacing: 0.5em; text-indent: 0.5em;
+        font-size: 13px; color: rgba(248,249,250,0.28); font-weight: 600;
+      }
+      .pcard {
+        position: relative; width: 128px; aspect-ratio: 0.715;
+        background: var(--card); border-radius: 12px; color: var(--ink);
+        box-shadow: 0 18px 36px rgba(0,0,0,0.5);
+        padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .pcard .rank { font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 900; font-size: 30px; line-height: 1; }
+      .pcard .suit-sm { font-size: 22px; line-height: 1.1; }
+      .pcard .suit-big { align-self: center; font-size: 64px; line-height: 1; }
+      .pcard .corner-b { align-self: flex-end; transform: rotate(180deg); text-align: left; }
+      .pcard.red { color: var(--red); }
+      .cards-row { position: relative; display: flex; gap: 16px; }
+      .hero-visual figcaption {
+        position: absolute; bottom: -6px; left: 0; right: 0; text-align: center;
+        font-size: 12.5px; color: var(--paper-soft);
+      }
+      @media (max-width: 860px) {
+        .hero { padding: 44px 0 56px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+        .hero-visual { min-height: 300px; }
+        .pcard { width: 112px; }
+      }
+
+      /* ---------- sections ---------- */
+      section { padding: 72px 0; }
+      .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+      .sec-num { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--emerald); font-size: 15px; }
+      .sec-head h2 { font-size: clamp(24px, 4vw, 32px); font-weight: 900; }
+      .sec-lead { color: var(--paper-soft); max-width: 40em; margin-bottom: 36px; }
+      @media (max-width: 640px) { section { padding: 52px 0; } }
+
+      /* activity */
+      .activity-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+      .act-main {
+        background: var(--card); color: var(--ink); border-radius: var(--radius);
+        padding: 32px; display: flex; flex-direction: column; gap: 12px;
+      }
+      .act-main .tag, .act-side .tag {
+        align-self: flex-start; font-size: 12px; font-weight: 700;
+        padding: 3px 10px; border-radius: 999px;
+      }
+      .tag-emerald { background: #d1fae5; color: var(--emerald-deep); }
+      .tag-gold { background: #fef3c7; color: #92400e; }
+      .act-main h3 { font-size: 24px; font-weight: 900; }
+      .act-main p { color: var(--ink-soft); font-size: 15px; }
+      .act-main .act-note { margin-top: auto; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 14px; color: var(--ink); font-weight: 500; }
+      .act-stack { display: grid; gap: 20px; }
+      .act-side { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; }
+      .act-side h3 { font-size: 19px; font-weight: 900; margin: 10px 0 8px; }
+      .act-side p { color: var(--paper-soft); font-size: 14.5px; }
+      @media (max-width: 860px) { .activity-grid { grid-template-columns: 1fr; } }
+
+      /* recommended */
+      .rec-band { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .rec-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin: 0; padding: 0; list-style: none; }
+      .rec-list li {
+        display: flex; gap: 14px; padding: 20px 2px; border-bottom: 1px solid var(--line);
+        font-size: 15.5px; align-items: flex-start;
+      }
+      .rec-list .check {
+        flex: none; width: 26px; height: 26px; border-radius: 50%; margin-top: 2px;
+        background: rgba(16,185,129,0.16); color: #6ee7b7;
+        display: grid; place-items: center; font-size: 14px; font-weight: 900;
+      }
+      .rec-list b { display: block; font-family: "Zen Kaku Gothic New", sans-serif; font-size: 16.5px; }
+      .rec-list span { color: var(--paper-soft); font-size: 14px; }
+      @media (max-width: 760px) { .rec-list { grid-template-columns: 1fr; } }
+
+      /* instagram */
+      .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .ig-card {
+        background: var(--card); color: var(--ink); border-radius: var(--radius);
+        padding: 26px; text-decoration: none; display: flex; flex-direction: column; gap: 10px;
+        border-top: 6px solid var(--emerald); transition: transform 0.15s ease;
+      }
+      .ig-card:nth-child(2) { border-top-color: var(--gold); }
+      .ig-card:nth-child(3) { border-top-color: var(--ink); }
+      .ig-card:hover { transform: translateY(-3px); }
+      .ig-card .kind { font-size: 12px; font-weight: 700; color: var(--emerald-deep); }
+      .ig-card:nth-child(2) .kind { color: #92400e; }
+      .ig-card:nth-child(3) .kind { color: var(--ink-soft); }
+      .ig-card h3 { font-size: 19px; font-weight: 900; }
+      .ig-card p { color: var(--ink-soft); font-size: 14px; flex: 1; }
+      .ig-card .more { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+      .ig-handle { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+      .ig-handle .handle { font-family: "IBM Plex Mono", monospace; font-size: 16px; font-weight: 600; color: #6ee7b7; }
+      .ig-handle p { color: var(--paper-soft); font-size: 14px; }
+      @media (max-width: 860px) { .ig-grid { grid-template-columns: 1fr; } }
+
+      /* quiz */
+      .quiz-band { background: var(--card); color: var(--ink); }
+      .quiz-band .sec-lead { color: var(--ink-soft); }
+      .quiz-box { max-width: 720px; }
+      .quiz-progress { display: flex; gap: 8px; margin-bottom: 22px; }
+      .quiz-progress i { height: 6px; flex: 1; border-radius: 3px; background: #e5e7eb; }
+      .quiz-progress i.done { background: var(--emerald); }
+      .quiz-q { font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 900; font-size: clamp(19px, 3.4vw, 23px); margin-bottom: 20px; }
+      .quiz-opts { display: grid; gap: 12px; }
+      .quiz-opt {
+        text-align: left; font-family: inherit; font-size: 15.5px; font-weight: 500;
+        background: #fff; color: var(--ink); border: 2px solid #e5e7eb; border-radius: 12px;
+        padding: 14px 18px; min-height: 52px; cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .quiz-opt:hover:not(:disabled) { border-color: var(--emerald); }
+      .quiz-opt.correct { border-color: var(--emerald); background: #ecfdf5; font-weight: 700; }
+      .quiz-opt.wrong { border-color: var(--red); background: #fef2f2; }
+      .quiz-opt:disabled { cursor: default; opacity: 0.85; }
+      .quiz-feedback { margin-top: 18px; font-size: 15px; color: var(--ink-soft); min-height: 1.75em; }
+      .quiz-feedback b { color: var(--ink); }
+      .quiz-next { margin-top: 14px; display: none; }
+      .quiz-next.show { display: inline-flex; }
+      .btn-dark { background: var(--ink); color: var(--paper); }
+      .btn-dark:hover { background: #2b2f38; }
+
+      /* join */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .step { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; background: var(--bg-2); }
+      .step .step-num {
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 13px;
+        color: #2a1a00; background: var(--gold); width: 30px; height: 30px; border-radius: 50%;
+        display: grid; place-items: center; margin-bottom: 16px;
+      }
+      .step h3 { font-size: 18px; font-weight: 900; margin-bottom: 8px; }
+      .step p { color: var(--paper-soft); font-size: 14.5px; }
+      @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+      .dm-box {
+        margin-top: 24px; background: var(--card); color: var(--ink);
+        border-radius: var(--radius); padding: 28px;
+        display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
+      }
+      .dm-box h3 { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+      .dm-template {
+        background: #eef0f3; border-radius: 10px; padding: 14px 16px;
+        font-size: 15px; margin-top: 12px;
+      }
+      .dm-actions { display: flex; flex-direction: column; gap: 10px; }
+      .btn-emerald { background: var(--emerald); color: #06281c; justify-content: center; }
+      .btn-emerald:hover { background: #34d399; }
+      .btn-outline-dark { border-color: #d1d5db; color: var(--ink); background: transparent; justify-content: center; }
+      .btn-outline-dark:hover { border-color: var(--emerald-deep); color: var(--emerald-deep); }
+      @media (max-width: 760px) {
+        .dm-box { grid-template-columns: 1fr; }
+        .dm-actions { flex-direction: row; flex-wrap: wrap; }
+        .dm-actions .btn { flex: 1; }
+      }
+
+      /* faq */
+      .faq { max-width: 760px; }
+      .faq details { border-bottom: 1px solid var(--line); }
+      .faq summary {
+        cursor: pointer; list-style: none; padding: 20px 36px 20px 2px; position: relative;
+        font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; font-size: 16.5px;
+        min-height: 44px; display: flex; align-items: center;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary:focus-visible,
+      .btn:focus-visible,
+      .quiz-opt:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--emerald);
+        outline-offset: 2px;
+      }
+      .faq summary::after {
+        content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+        font-size: 22px; font-weight: 500; color: var(--emerald);
+      }
+      .faq details[open] summary::after { content: "−"; }
+      .faq .faq-a { padding: 0 2px 22px; color: var(--paper-soft); font-size: 15px; max-width: 40em; }
+
+      footer { border-top: 1px solid var(--line); padding: 40px 0 48px; }
+      .foot-inner { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+      .foot-name { font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 900; }
+      .foot-name span { display: block; font-family: "Noto Sans JP", sans-serif; font-weight: 400; font-size: 13px; color: var(--paper-soft); margin-top: 2px; }
+      .foot-link { color: #6ee7b7; font-weight: 700; text-decoration: none; padding: 10px 4px; min-height: 40px; display: inline-flex; align-items: center; }
+      .foot-link:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <div class="nav-brand"><span class="nav-mark" aria-hidden="true">A</span>エーシーズ</div>
+        <nav class="nav-links" aria-label="ページ内メニュー">
+          <a href="#activity">活動内容</a>
+          <a href="#instagram">Instagram</a>
+          <a href="#quiz">初心者クイズ</a>
+          <a href="#join">参加方法</a>
+          <a class="nav-cta" href="https://www.instagram.com/kwansei_poker_aces/" target="_blank" rel="noopener">DMで参加する</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ヒーロー -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="hero-badge">初心者大歓迎</span>
+            <h1>関学ポーカー<br />サークル <span class="gold">エーシーズ</span></h1>
+            <p class="hero-sub">Kwansei Gakuin University Poker Circle</p>
+            <p class="hero-lead">
+              関西学院大学のポーカーサークルです。ルールを知らなくても大丈夫。
+              ポーカーは、確率と読み合いがぶつかり合う<strong>頭脳戦・心理戦</strong>。
+              解説投稿で学びながら、オンライン対戦で実際に遊んで身につけていく——
+              そんな「学びながら遊ぶ」サークルです。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="https://www.instagram.com/kwansei_poker_aces/" target="_blank" rel="noopener">InstagramでDMする</a>
+              <a class="btn btn-ghost" href="#activity">活動内容を見る</a>
+            </div>
+          </div>
+          <figure class="hero-visual" style="margin:0">
+            <div class="felt" aria-hidden="true"></div>
+            <div class="cards-row">
+              <div class="pcard" aria-hidden="true">
+                <div><div class="rank">A</div><div class="suit-sm">♠</div></div>
+                <div class="suit-big">♠</div>
+                <div class="corner-b"><div class="rank">A</div><div class="suit-sm">♠</div></div>
+              </div>
+              <div class="pcard red" aria-hidden="true">
+                <div><div class="rank">A</div><div class="suit-sm">♥</div></div>
+                <div class="suit-big">♥</div>
+                <div class="corner-b"><div class="rank">A</div><div class="suit-sm">♥</div></div>
+              </div>
+            </div>
+            <figcaption>A♠ A♥——エースのペア。ポーカー最強クラスの手札です。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 活動内容 -->
+      <section id="activity">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">01</span><h2>活動内容</h2></div>
+          <p class="sec-lead">中心はオンライン。場所に縛られず、空いた時間に集まって対戦できます。対面で遊びたい人も募集中です。</p>
+          <div class="activity-grid">
+            <article class="act-main">
+              <span class="tag tag-emerald">メインの活動</span>
+              <h3>アプリ「エッジポーカー」でオンライン対戦</h3>
+              <p>
+                最近の活動は、ポーカーアプリ「エッジポーカー」でのオンライン対戦が中心です。
+                解説投稿で覚えた考え方を、実際の対戦で試してみる。
+                勝っても負けても「あの場面、どう打つのが正解だった？」を振り返るのが、
+                ポーカーの一番おもしろいところです。
+              </p>
+              <p class="act-note">まずはInstagramの解説投稿で、雰囲気をつかんでみてください。</p>
+            </article>
+            <div class="act-stack">
+              <article class="act-side">
+                <span class="tag tag-gold">交流の場</span>
+                <h3>Discordで交流</h3>
+                <p>メンバー同士の交流はDiscordで。対戦の話から雑談まで、オンラインでつながっています。</p>
+              </article>
+              <article class="act-side">
+                <span class="tag tag-gold">募集中</span>
+                <h3>対面プレイの希望者も募集中</h3>
+                <p>「やっぱり顔を合わせて打ちたい」という人も歓迎です。対面プレイを希望する人は、DMでその旨を伝えてください。</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- こんな人におすすめ -->
+      <section class="rec-band">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">02</span><h2>こんな人におすすめ</h2></div>
+          <p class="sec-lead">経験は問いません。むしろ「これから覚えたい」という人のためのサークルです。</p>
+          <ul class="rec-list">
+            <li><span class="check" aria-hidden="true">✓</span><div><b>ルールをまだ知らない人</b><span>役の名前から一緒に覚えていくので、ゼロからのスタートで問題ありません。</span></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><b>心理戦・読み合いが好きな人</b><span>相手の意図を読む、自分の意図を隠す。ポーカーはその駆け引きの連続です。</span></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><b>確率や数字で考えるのが好きな人</b><span>「あと何枚で役が完成する？」——計算がそのまま強さにつながるゲームです。</span></div></li>
+            <li><span class="check" aria-hidden="true">✓</span><div><b>動画でポーカーが気になった人</b><span>観る側から打つ側へ。まずはオンライン対戦で一局、試してみませんか。</span></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Instagram -->
+      <section id="instagram">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">03</span><h2>Instagramで発信中</h2></div>
+          <p class="sec-lead">初心者向けの解説投稿を発信しています。参加前にのぞいてみると、サークルの雰囲気とポーカーの考え方がつかめます。</p>
+          <div class="ig-grid">
+            <a class="ig-card" href="https://www.instagram.com/kwansei_poker_aces/" target="_blank" rel="noopener">
+              <span class="kind">解説投稿</span>
+              <h3>プリフロップのレンジ入門</h3>
+              <p>最初の2枚で「参加する・降りる」をどう決めるか。ポーカーの土台になる考え方を、初心者向けに解説しています。</p>
+              <span class="more">Instagramで見る →</span>
+            </a>
+            <a class="ig-card" href="https://www.instagram.com/kwansei_poker_aces/" target="_blank" rel="noopener">
+              <span class="kind">解説投稿</span>
+              <h3>ベットサイズ入門</h3>
+              <p>どれくらいベットするかで、相手の反応も勝ちやすさも変わる。サイズ選びの基本をクイズ形式で学べます。</p>
+              <span class="more">Instagramで見る →</span>
+            </a>
+            <a class="ig-card" href="https://www.instagram.com/kwansei_poker_aces/" target="_blank" rel="noopener">
+              <span class="kind">解説投稿</span>
+              <h3>ドロー入門</h3>
+              <p>「あと1枚で役が完成する」場面の判断方法。残りのカードを数える感覚が身につきます。</p>
+              <span class="more">Instagramで見る →</span>
+            </a>
+          </div>
+          <div class="ig-handle">
+            <span class="handle">@kwansei_poker_aces</span>
+            <p>フォローして、まずは投稿から。気になったらそのままDMへ。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 初心者クイズ -->
+      <section class="quiz-band" id="quiz">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">04</span><h2>30秒・初心者クイズ</h2></div>
+          <p class="sec-lead">全3問。ポーカーの入口を、ちょっとだけ体験してみてください。</p>
+          <div class="quiz-box">
+            <div class="quiz-progress" id="quizProgress" aria-hidden="true"><i></i><i></i><i></i></div>
+            <p class="quiz-q" id="quizQ"></p>
+            <div class="quiz-opts" id="quizOpts"></div>
+            <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+            <button class="btn btn-dark quiz-next" id="quizNext" type="button">次の問題へ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 参加方法 -->
+      <section id="join">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">05</span><h2>参加方法</h2></div>
+          <p class="sec-lead">入口はInstagramのDMだけ。堅苦しい手続きはありません。</p>
+          <div class="steps">
+            <article class="step">
+              <span class="step-num">1</span>
+              <h3>Instagramをフォロー</h3>
+              <p>@kwansei_poker_aces をフォローして、解説投稿をのぞいてみてください。</p>
+            </article>
+            <article class="step">
+              <span class="step-num">2</span>
+              <h3>DMで連絡</h3>
+              <p>「興味があります」の一言でOK。初心者であること、対面プレイを希望する場合はその旨も添えてください。</p>
+            </article>
+            <article class="step">
+              <span class="step-num">3</span>
+              <h3>オンラインで合流</h3>
+              <p>あとはエッジポーカーのオンライン対戦と、Discordでの交流に合流するだけです。</p>
+            </article>
+          </div>
+
+          <div class="dm-box">
+            <div>
+              <h3>DMの文面に迷ったら、これをそのままどうぞ</h3>
+              <p class="dm-template" id="dmTemplate">はじめまして！エーシーズに興味があります。ポーカーは初心者ですが、参加できますか？</p>
+            </div>
+            <div class="dm-actions">
+              <button class="btn btn-outline-dark" id="copyBtn" type="button">文面をコピー</button>
+              <a class="btn btn-emerald" href="https://www.instagram.com/kwansei_poker_aces/" target="_blank" rel="noopener">Instagramを開く</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head"><span class="sec-num">06</span><h2>よくある質問</h2></div>
+          <div class="faq">
+            <details>
+              <summary>本当に初心者でも大丈夫ですか？</summary>
+              <p class="faq-a">大丈夫です。「初心者大歓迎」がサークルの方針で、ルールを知らない人でも参加できる雰囲気を大切にしています。Instagramの解説投稿も、初心者が最初につまずくポイントから作っています。</p>
+            </details>
+            <details>
+              <summary>対面でも活動していますか？</summary>
+              <p class="faq-a">最近の活動はアプリ「エッジポーカー」でのオンライン対戦とDiscordでの交流が中心です。対面プレイの希望者も募集中なので、希望する人はDMで伝えてください。</p>
+            </details>
+            <details>
+              <summary>ポーカーの何がおもしろいのですか？</summary>
+              <p class="faq-a">運の要素がありながら、確率の計算と相手の意図を読む心理戦で結果が変わるところです。「あの場面はどう打つのが正解だったか」を後から検証できるので、学ぶほど強くなれる頭脳戦です。</p>
+            </details>
+            <details>
+              <summary>参加するにはどうすればいいですか？</summary>
+              <p class="faq-a">Instagram（@kwansei_poker_aces）にDMで連絡してください。まずはそこから、気軽にどうぞ。</p>
+            </details>
+            <details>
+              <summary>お金を賭けたりしますか？</summary>
+              <p class="faq-a">一切賭けません。アプリ内のチップやポイントを使った、純粋な頭脳スポーツ・ゲームとして楽しんでいます。安心してご参加ください。</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-inner">
+        <div class="foot-name">関学ポーカーサークル エーシーズ
+          <span>関西学院大学のポーカーサークル／初心者大歓迎</span>
+        </div>
+        <a class="foot-link" href="https://www.instagram.com/kwansei_poker_aces/" target="_blank" rel="noopener">Instagram @kwansei_poker_aces →</a>
+      </div>
+    </footer>
+
+    <script>
+      // DM文面コピー
+      var copyBtn = document.getElementById("copyBtn");
+      copyBtn.addEventListener("click", function () {
+        var text = document.getElementById("dmTemplate").textContent.trim();
+        function done() {
+          copyBtn.textContent = "コピーしました ✓";
+          setTimeout(function () { copyBtn.textContent = "文面をコピー"; }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { copyBtn.textContent = "長押しでコピーしてください"; }
+          document.body.removeChild(ta);
+        }
+      });
+
+      // 初心者クイズ
+      var QUIZ = [
+        {
+          q: "Q1. ポーカーで一番強い役はどれ？",
+          opts: ["フルハウス", "ロイヤルストレートフラッシュ", "フォーカード"],
+          answer: 1,
+          note: "<b>正解はロイヤルストレートフラッシュ。</b>同じマークの10・J・Q・K・Aがそろった、めったにお目にかかれない役です。"
+        },
+        {
+          q: "Q2. 自分の手札2枚と場のカード5枚、合わせて7枚。役を作るのに使うのは何枚？",
+          opts: ["7枚すべて", "5枚", "2枚だけ"],
+          answer: 1,
+          note: "<b>正解は5枚。</b>7枚の中から一番強い5枚の組み合わせを選んで競います。だから手札が弱くても、場のカードで逆転できます。"
+        },
+        {
+          q: "Q3. 強い手ではないのに、相手を降ろすために大きくベットすることを何という？",
+          opts: ["ブラフ", "チェック", "コール"],
+          answer: 0,
+          note: "<b>正解はブラフ。</b>カードの強さだけでなく「強そうに見せる」ことも武器になるのが、ポーカーの心理戦らしいところです。"
+        }
+      ];
+      var qi = 0, score = 0;
+      var qEl = document.getElementById("quizQ");
+      var optsEl = document.getElementById("quizOpts");
+      var fbEl = document.getElementById("quizFeedback");
+      var nextBtn = document.getElementById("quizNext");
+      var bars = document.querySelectorAll("#quizProgress i");
+
+      function renderQuiz() {
+        var item = QUIZ[qi];
+        qEl.textContent = item.q;
+        fbEl.innerHTML = "";
+        nextBtn.classList.remove("show");
+        optsEl.innerHTML = "";
+        bars.forEach(function (b, i) { b.classList.toggle("done", i < qi); });
+        item.opts.forEach(function (label, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.textContent = label;
+          btn.addEventListener("click", function () { answerQuiz(i, btn); });
+          optsEl.appendChild(btn);
+        });
+      }
+      function answerQuiz(i, btn) {
+        var item = QUIZ[qi];
+        var buttons = optsEl.querySelectorAll(".quiz-opt");
+        buttons.forEach(function (b) { b.disabled = true; });
+        buttons[item.answer].classList.add("correct");
+        if (i === item.answer) { score++; }
+        else { btn.classList.add("wrong"); }
+        fbEl.innerHTML = item.note;
+        bars[qi].classList.add("done");
+        nextBtn.textContent = qi === QUIZ.length - 1 ? "結果を見る" : "次の問題へ";
+        nextBtn.classList.add("show");
+      }
+      nextBtn.addEventListener("click", function () {
+        if (qi === -1) { qi = 0; score = 0; renderQuiz(); return; }
+        if (qi < QUIZ.length - 1) { qi++; renderQuiz(); return; }
+        qEl.textContent = "結果：" + QUIZ.length + "問中 " + score + "問正解";
+        optsEl.innerHTML = "";
+        var msg = score === 3
+          ? "全問正解。もう対戦デビューできる土台があります。あとは実戦で磨くだけです。"
+          : score === 2
+            ? "いいセンスです。残りは解説投稿と実戦で、すぐ身につきます。"
+            : "大丈夫、ここからが一番楽しいところです。解説投稿で基礎からどうぞ。";
+        fbEl.innerHTML = msg + ' <a href="https://www.instagram.com/kwansei_poker_aces/" target="_blank" rel="noopener" style="color:#0a7d5a;font-weight:700">Instagramで続きを学ぶ →</a>';
+        nextBtn.textContent = "もう一度挑戦する";
+        nextBtn.classList.add("show");
+        qi = -1;
+      });
+      renderQuiz();
+    </script>
+  </body>
+</html>
